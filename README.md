@@ -1,6 +1,6 @@
 <div align="center">
 
-# 💬 Plataforma WhatsApp Cajasan
+# 💬 WhatsApp API
 
 ### Toda la conversación de tu empresa en un solo lugar: chat en vivo, campañas, plantillas y robots inteligentes sobre la API oficial de WhatsApp Cloud.
 
@@ -19,7 +19,7 @@
 
 ## 🚀 ¿Qué es?
 
-**Plataforma WhatsApp Cajasan** es un panel administrativo completo (web) para gestionar la comunicación de una empresa con sus clientes y afiliados a través de **WhatsApp Business Cloud API** (Meta). No usa automatizaciones frágiles de navegador ni librerías no oficiales: se conecta directo a la API oficial mediante *webhooks*, colas de mensajes y servicios propios en PHP + MySQL.
+**WhatsApp API** es un panel administrativo completo (web) para gestionar la comunicación de una empresa con sus clientes y afiliados a través de **WhatsApp Business Cloud API** (Meta). No usa automatizaciones frágiles de navegador ni librerías no oficiales: se conecta directo a la API oficial mediante *webhooks*, colas de mensajes y servicios propios en PHP + MySQL.
 
 En una sola interfaz, un equipo puede:
 
@@ -101,7 +101,7 @@ flowchart LR
 ## 📂 Estructura del proyecto
 
 ```text
-whatsapp-cajasan/
+Whatsapp-Api/
 ├── index.html                  # Landing pública de la plataforma
 ├── assets/                     # Recursos de la landing (CSS, JS, imágenes)
 ├── backend/
@@ -142,15 +142,15 @@ whatsapp-cajasan/
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/soydavidortiz/whatsapp-cajasan.git
-cd whatsapp-cajasan
+git clone https://github.com/soydavidortiz/Whatsapp-Api.git
+cd Whatsapp-Api
 
 # 2. Crear tu archivo de entorno a partir del ejemplo
 cp backend/.env.example backend/.env
 # Edita backend/.env con tus credenciales de base de datos y de WhatsApp Cloud API
 
 # 3. Crear la base de datos e importar el esquema
-mysql -u TU_USUARIO -p -e "CREATE DATABASE whatsapp_cajasan CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+mysql -u TU_USUARIO -p -e "CREATE DATABASE whatsapp_api CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 # Ejecuta las migraciones de backend/database/migrations/ en orden
 
 # 4. Levantar el servidor (o usar XAMPP/WAMP)
@@ -209,7 +209,7 @@ Configura en el panel de Meta la URL pública del webhook (ej. `https://tu-domin
 
 [![GitHub](https://img.shields.io/badge/GitHub-soydavidortiz-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/soydavidortiz)
 
-*Proyecto desarrollado para la operación de atención y comunicación de **Cajasan**.*
+*Proyecto desarrollado para la operación de atención y comunicación empresarial por **WhatsApp**.*
 
 </div>
 
