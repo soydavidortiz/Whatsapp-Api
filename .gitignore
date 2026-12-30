@@ -1,0 +1,31 @@
+# Entorno y credenciales
+.env
+backend/.env
+*.env
+!backend/.env.example
+
+# Logs
+*.log
+backend/*.log
+backend/error_log
+*/error_log
+
+# Subidas y media generada por usuarios
+frontend/chat/uploads/*
+!frontend/chat/uploads/.gitkeep
+frontend/templates/media/*
+!frontend/templates/media/.gitkeep
+
+# Temporales y respaldos
+tmp/
+temp/
+*.tmp
+*.bak
+* copy*.php
+* copy*.js
+* copy*.html
+_backup_copies/
+
+# Sistema
+Thumbs.db
+.DS_Store

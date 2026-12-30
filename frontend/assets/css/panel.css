@@ -1,0 +1,851 @@
+/* ============================================================
+   Plataforma WhatsApp · Shell del panel
+   Diseñada por David Ortiz Agencia
+   Misma paleta y lenguaje visual de la landing
+   ============================================================ */
+
+:root {
+    --pw-navy: #172033;
+    --pw-navy-2: #1f2a44;
+    --pw-navy-3: #0f172a;
+    --pw-green: #22c55e;
+    --pw-green-dark: #16a34a;
+    --pw-green-soft: #ecfdf3;
+    --pw-bg: #f6f8fc;
+    --pw-ink: #0f172a;
+    --pw-muted: #64748b;
+    --pw-line: #e6ebf2;
+    --pw-radius: 16px;
+    --pw-shadow-sm: 0 2px 10px rgba(15, 23, 42, .05);
+    --pw-shadow-md: 0 14px 40px rgba(15, 23, 42, .10);
+    --pw-ease: cubic-bezier(.2, .7, .2, 1);
+
+    /* Compatibilidad con los módulos existentes */
+    --whatsapp-green: #25D366;
+}
+
+/* ------------------------------------------------------------
+   Base del shell
+   ------------------------------------------------------------ */
+html,
+body {
+    height: 100%;
+}
+
+body.panel-body {
+    margin: 0;
+    background: var(--pw-bg);
+    color: var(--pw-ink);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+}
+
+.pw-app {
+    display: flex;
+    height: 100vh;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background: var(--pw-bg);
+}
+
+/* ------------------------------------------------------------
+   Sidebar
+   ------------------------------------------------------------ */
+.pw-sidebar {
+    position: relative;
+    z-index: 50;
+    width: 268px;
+    flex: 0 0 268px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #e2e8f0;
+    background:
+        radial-gradient(340px 180px at 0% 0%, rgba(34, 197, 94, .14), transparent 70%),
+        linear-gradient(180deg, #1a2439 0%, #101827 100%);
+    border-right: 1px solid rgba(255, 255, 255, .06);
+    transition: width .26s var(--pw-ease), flex-basis .26s var(--pw-ease), transform .26s var(--pw-ease);
+}
+
+.pw-sidebar.is-collapsed {
+    width: 84px;
+    flex-basis: 84px;
+}
+
+/* Marca ------------------------------------------------------ */
+.pw-brand {
+    height: 84px;
+    flex: 0 0 84px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, .07);
+    overflow: hidden;
+}
+
+.pw-brand-plate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    padding: 8px 12px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .20);
+    overflow: hidden;
+}
+
+.pw-brand-plate img {
+    display: block;
+    height: 30px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.pw-brand-circle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .22);
+}
+
+.pw-sidebar.is-collapsed .pw-brand {
+    padding: 0;
+}
+
+.pw-sidebar.is-collapsed .pw-brand-plate {
+    display: none;
+}
+
+.pw-sidebar.is-collapsed .pw-brand-circle {
+    display: block;
+}
+
+/* Navegación ------------------------------------------------- */
+.pw-nav {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 16px 12px 8px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, .18) transparent;
+}
+
+.pw-nav::-webkit-scrollbar { width: 6px; }
+.pw-nav::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .18); border-radius: 999px; }
+
+.pw-nav-label {
+    margin: 14px 10px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: #7c8aa3;
+    white-space: nowrap;
+    transition: opacity .18s ease;
+}
+
+.pw-nav-label:first-child { margin-top: 0; }
+
+.pw-nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    margin-bottom: 3px;
+    border-radius: 12px;
+    color: #c7d2e1;
+    font-size: .855rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s ease, color .2s ease;
+}
+
+.pw-nav-link:hover {
+    background: rgba(255, 255, 255, .07);
+    color: #fff;
+    text-decoration: none;
+}
+
+.pw-nav-link.is-active {
+    background: rgba(34, 197, 94, .16);
+    color: #fff;
+    font-weight: 600;
+}
+
+.pw-nav-link.is-active::before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 22px;
+    border-radius: 0 3px 3px 0;
+    background: var(--pw-green);
+}
+
+.pw-nav-link.is-disabled {
+    color: #64748b;
+    cursor: not-allowed;
+    opacity: .65;
+}
+
+.pw-nav-ic {
+    flex: 0 0 22px;
+    width: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .95rem;
+    line-height: 1;
+}
+
+.pw-nav-text {
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pw-nav-badge {
+    flex: 0 0 auto;
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(34, 197, 94, .18);
+    color: #4ade80;
+}
+
+/* Colapsado: iconos centrados + tooltip */
+.pw-sidebar.is-collapsed .pw-nav {
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.pw-sidebar.is-collapsed .pw-nav-label,
+.pw-sidebar.is-collapsed .pw-nav-text,
+.pw-sidebar.is-collapsed .pw-nav-badge {
+    display: none;
+}
+
+.pw-sidebar.is-collapsed .pw-nav-link {
+    justify-content: center;
+    gap: 0;
+    padding: 12px 0;
+}
+
+.pw-sidebar.is-collapsed .pw-nav-link::after {
+    content: attr(data-label);
+    position: absolute;
+    left: calc(100% + 14px);
+    top: 50%;
+    transform: translateY(-50%) scale(.96);
+    transform-origin: left center;
+    background: #0f172a;
+    color: #fff;
+    font-size: .74rem;
+    font-weight: 500;
+    padding: 7px 11px;
+    border-radius: 9px;
+    white-space: nowrap;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, .28);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .16s ease, transform .16s ease;
+    z-index: 80;
+}
+
+.pw-sidebar.is-collapsed .pw-nav-link:hover::after,
+.pw-sidebar.is-collapsed .pw-nav-link:focus-visible::after {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+}
+
+/* Pie del sidebar -------------------------------------------- */
+.pw-sidebar-foot {
+    flex: 0 0 auto;
+    padding: 14px 12px 16px;
+    border-top: 1px solid rgba(255, 255, 255, .07);
+}
+
+.pw-logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid rgba(239, 68, 68, .35);
+    border-radius: 12px;
+    background: rgba(239, 68, 68, .14);
+    color: #fecaca;
+    font-size: .82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.pw-logout:hover {
+    background: #ef4444;
+    border-color: #ef4444;
+    color: #fff;
+}
+
+.pw-sidebar.is-collapsed .pw-logout {
+    padding: 11px 0;
+}
+
+.pw-sidebar.is-collapsed .pw-logout .pw-nav-text {
+    display: none;
+}
+
+.pw-sidebar.is-collapsed .pw-logout::after {
+    content: attr(data-label);
+    position: absolute;
+    left: calc(100% + 14px);
+    top: 50%;
+    transform: translateY(-50%) scale(.96);
+    background: #0f172a;
+    color: #fff;
+    font-size: .74rem;
+    padding: 7px 11px;
+    border-radius: 9px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .16s ease, transform .16s ease;
+    z-index: 80;
+}
+
+.pw-sidebar.is-collapsed .pw-logout:hover::after {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+}
+
+.pw-sidebar.is-collapsed .pw-logout {
+    position: relative;
+}
+
+.pw-sidebar.is-collapsed .pw-copy {
+    display: none;
+}
+
+.pw-copy {
+    margin: 12px 4px 0;
+    text-align: center;
+    font-size: .64rem;
+    line-height: 1.5;
+    color: #64748b;
+}
+
+.pw-copy strong { color: #94a3b8; font-weight: 600; }
+
+/* ------------------------------------------------------------
+   Columna principal
+   ------------------------------------------------------------ */
+.pw-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.pw-header {
+    flex: 0 0 76px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 22px;
+    background: rgba(255, 255, 255, .96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--pw-line);
+    z-index: 30;
+}
+
+.pw-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.pw-header-title {
+    min-width: 0;
+}
+
+.pw-header-title h1 {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    color: var(--pw-navy);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pw-header-title p {
+    margin: 2px 0 0;
+    font-size: .73rem;
+    color: var(--pw-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pw-icon-btn {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    border: 1px solid var(--pw-line);
+    background: #fff;
+    color: #64748b;
+    font-size: .9rem;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.pw-icon-btn:hover {
+    background: #f1f5f9;
+    color: var(--pw-navy);
+    border-color: #dbe3ee;
+}
+
+.pw-header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
+}
+
+.pw-header-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--pw-green-soft);
+    border: 1px solid #bbf7d0;
+    font-size: .68rem;
+    font-weight: 600;
+    color: #15803d;
+    white-space: nowrap;
+}
+
+.pw-header-chip .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pw-green);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, .18);
+}
+
+.pw-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 12px;
+    border-left: 1px solid var(--pw-line);
+    min-width: 0;
+}
+
+.pw-avatar {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(150deg, #1f2a44, #172033);
+    color: #fff;
+    font-size: .9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, .18);
+}
+
+.pw-user-meta {
+    display: none;
+    line-height: 1.25;
+    min-width: 0;
+}
+
+.pw-user-meta strong {
+    display: block;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--pw-navy);
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pw-user-meta span {
+    display: block;
+    font-size: .68rem;
+    color: var(--pw-muted);
+}
+
+/* Contenido -------------------------------------------------- */
+.pw-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: var(--pw-bg);
+    position: relative;
+    -webkit-overflow-scrolling: touch;
+}
+
+.pw-content--flush {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.pw-section {
+    width: 100%;
+    min-height: 100%;
+}
+
+.pw-section--full {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.pw-section > .section-root {
+    min-height: 100%;
+}
+
+/* Overlay móvil ---------------------------------------------- */
+.pw-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, .5);
+    backdrop-filter: blur(2px);
+    z-index: 45;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease;
+}
+
+.pw-overlay.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ------------------------------------------------------------
+   Utilidades compartidas por las secciones
+   ------------------------------------------------------------ */
+.pw-card {
+    background: #fff;
+    border: 1px solid var(--pw-line);
+    border-radius: var(--pw-radius);
+    box-shadow: var(--pw-shadow-sm);
+}
+
+.pw-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--pw-line);
+}
+
+.pw-card-head h2,
+.pw-card-head h3 {
+    margin: 0;
+    font-size: .98rem;
+    font-weight: 700;
+    color: var(--pw-navy);
+}
+
+.pw-card-head p {
+    margin: 3px 0 0;
+    font-size: .76rem;
+    color: var(--pw-muted);
+}
+
+.pw-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: .68rem;
+    font-weight: 600;
+    background: var(--pw-green-soft);
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.pw-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 46px 24px;
+    text-align: center;
+    color: var(--pw-muted);
+}
+
+.pw-empty-ic {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    background: var(--pw-green-soft);
+    color: var(--pw-green-dark);
+    font-size: 1.3rem;
+}
+
+.pw-empty strong {
+    display: block;
+    color: var(--pw-navy);
+    font-size: .92rem;
+}
+
+.pw-empty span {
+    display: block;
+    font-size: .8rem;
+    max-width: 380px;
+}
+
+/* ------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------ */
+@media (max-width: 1023px) {
+    .pw-sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 60;
+        transform: translateX(-100%);
+        box-shadow: 30px 0 60px rgba(15, 23, 42, .25);
+    }
+
+    .pw-sidebar.is-mobile-open {
+        transform: translateX(0);
+    }
+
+    .pw-sidebar.is-collapsed {
+        width: 268px;
+        flex-basis: 268px;
+    }
+
+    .pw-sidebar.is-collapsed .pw-brand-plate { display: flex; }
+    .pw-sidebar.is-collapsed .pw-brand-circle { display: none; }
+    .pw-sidebar.is-collapsed .pw-nav-label,
+    .pw-sidebar.is-collapsed .pw-nav-text,
+    .pw-sidebar.is-collapsed .pw-nav-badge { display: block; }
+    .pw-sidebar.is-collapsed .pw-nav-link { justify-content: flex-start; gap: 12px; padding: 11px 12px; }
+    .pw-sidebar.is-collapsed .pw-nav-link::after { display: none; }
+    .pw-sidebar.is-collapsed .pw-logout { padding: 11px 12px; }
+    .pw-sidebar.is-collapsed .pw-logout .pw-nav-text { display: inline; }
+    .pw-sidebar.is-collapsed .pw-logout::after { display: none; }
+
+    .pw-header { padding: 0 16px; }
+    .pw-header-chip { display: none; }
+
+    /* En móvil manda la hamburguesa; el toggle de colapso de escritorio no aplica. */
+    #pwDesktopToggle { display: none !important; }
+}
+
+/* En escritorio solo se muestra el toggle de colapso (botón derecho).
+   El botón hamburguesa (izquierda) se oculta para evitar un control que no hace nada. */
+@media (min-width: 1024px) {
+    #pwMobileToggle { display: none !important; }
+}
+
+@media (max-width: 767px) {
+    .pw-header { flex-basis: 68px; height: 68px; }
+    .pw-header-title h1 { font-size: .95rem; }
+    .pw-header-title p { display: none; }
+    .pw-user { border-left: 0; padding-left: 0; }
+    .pw-avatar { width: 36px; height: 36px; flex-basis: 36px; }
+}
+
+/* ------------------------------------------------------------
+   Chat: ocupa todo el alto disponible dentro del shell
+   ------------------------------------------------------------ */
+.pw-content--flush .pw-section--full {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.pw-content--flush .section-root.chat-root {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.pw-content--flush .section-root.chat-root > div {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+}
+
+/* ------------------------------------------------------------
+   Tipografía: Poppins en toda la plataforma
+   (se excluyen las fuentes de íconos)
+   ------------------------------------------------------------ */
+body.panel-body,
+body.panel-body .pw-app,
+body.panel-body .pw-app *:not(i):not(.fa):not(.fas):not(.far):not(.fab):not(.fal):not(.bi):not(.material-icons):not([class*="fa-"]) {
+    font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body.panel-body .pw-app *:not(i):not(.fa):not(.fas):not(.far):not(.fab):not(.fal):not(.bi):not(.material-icons):not([class*="fa-"]) {
+    font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+}
+
+body.panel-body .pw-app i,
+body.panel-body .pw-app .fa,
+body.panel-body .pw-app .fas,
+body.panel-body .pw-app .far,
+body.panel-body .pw-app .fab,
+body.panel-body .pw-app .bi,
+body.panel-body .pw-app .material-icons {
+    font-family: inherit;
+}
+
+body.panel-body .pw-app i.fa,
+body.panel-body .pw-app i.fas,
+body.panel-body .pw-app i.far,
+body.panel-body .pw-app i.fab,
+body.panel-body .pw-app i.bi,
+body.panel-body .pw-app .fa::before,
+body.panel-body .pw-app .fas::before,
+body.panel-body .pw-app .far::before,
+body.panel-body .pw-app .fab::before,
+body.panel-body .pw-app .bi::before {
+    font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands", "bootstrap-icons", sans-serif;
+}
+
+body.panel-body .pw-app .fa,
+body.panel-body .pw-app .fas { font-weight: 900; }
+body.panel-body .pw-app .far { font-weight: 400; }
+body.panel-body .pw-app .fab { font-weight: 400; font-family: "Font Awesome 6 Brands", sans-serif !important; }
+
+body.panel-body .pw-app .bi::before {
+    font-family: "bootstrap-icons" !important;
+    font-weight: 400 !important;
+}
+
+/* ------------------------------------------------------------
+   Encabezado estándar de sección (todas las vistas)
+   Referencia visual: Gestor de Contactos
+   ------------------------------------------------------------ */
+.pw-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #fff;
+    border-bottom: 1px solid var(--pw-line);
+    padding: 14px 24px;
+}
+
+.pw-section-head__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: #075E54;
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: .2px;
+    line-height: 1.25;
+}
+
+.pw-section-head__title svg {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    fill: var(--whatsapp-green);
+}
+
+.pw-section-head__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Réplica exacta de .btn.btn-success de Bootstrap 5.3 (botón "Crear contacto") */
+.pw-btn-create {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #198754;
+    border: 1px solid #198754;
+    color: #fff !important;
+    font-family: inherit;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.5;
+    padding: .375rem .75rem;
+    border-radius: .375rem;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    vertical-align: middle;
+    transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+
+.pw-btn-create:hover {
+    background: #157347;
+    border-color: #146c43;
+    color: #fff !important;
+}
+
+.pw-btn-create:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 .25rem rgba(25, 135, 84, .5);
+}
+
+.pw-btn-create svg { width: 1em; height: 1em; fill: #fff; flex: 0 0 auto; }
+
+@media (max-width: 640px) {
+    .pw-section-head { padding: 12px 16px; }
+    .pw-section-head__title { font-size: 1.1rem; }
+}

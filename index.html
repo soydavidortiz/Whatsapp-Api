@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma WhatsApp · David Ortiz Agencia</title>
+    <meta name="description" content="Plataforma de WhatsApp diseñada por David Ortiz Agencia: chat en vivo, contactos, plantillas, envíos masivos, reportes y automatización en un solo lugar.">
+    <meta name="theme-color" content="#172033">
+    <meta property="og:title" content="Plataforma WhatsApp · David Ortiz Agencia">
+    <meta property="og:description" content="Toda tu comunicación por WhatsApp en una sola plataforma: chat, plantillas, campañas y analítica.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="assets/img/logo_circulo.png" type="image/png">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body>
+
+<div id="scrollProgress" aria-hidden="true"></div>
+
+<!-- ============================= NAV ============================= -->
+<header class="nav" id="nav">
+    <div class="nav-inner">
+        <a class="brand" href="./" aria-label="Inicio Plataforma WhatsApp">
+            <img class="brand-logo" src="assets/img/logo_circulo.png" alt="David Ortiz Agencia">
+            <span class="brand-divider" aria-hidden="true"></span>
+            <span class="brand-text">
+                <strong>Plataforma WhatsApp</strong>
+                <span>Cloud API oficial</span>
+            </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navegación principal">
+            <a href="#modulos">Módulos</a>
+            <a href="#como-funciona">Cómo funciona</a>
+            <a href="#plantillas">Plantillas</a>
+            <a href="#seguridad">Seguridad</a>
+            <a href="#preguntas">Preguntas</a>
+        </nav>
+
+        <a class="nav-cta" href="frontend/dashboard.php">
+            Iniciar sesión            <i class="fas fa-arrow-right"></i>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#modulos">Módulos <i class="fas fa-arrow-right"></i></a>
+    <a href="#como-funciona">Cómo funciona <i class="fas fa-arrow-right"></i></a>
+    <a href="#plantillas">Plantillas <i class="fas fa-arrow-right"></i></a>
+    <a href="#seguridad">Seguridad <i class="fas fa-arrow-right"></i></a>
+    <a href="#preguntas">Preguntas <i class="fas fa-arrow-right"></i></a>
+    <a href="frontend/dashboard.php"><strong>Iniciar sesión</strong> <i class="fas fa-right-to-bracket"></i></a>
+</div>
+
+<!-- ============================= HERO ============================= -->
+<section class="hero">
+    <span class="hero-glow one" aria-hidden="true"></span>
+    <span class="hero-glow two" aria-hidden="true"></span>
+
+    <div class="wrap">
+        <div class="hero-grid">
+            <div class="hero-copy reveal">
+                <span class="badge-pill">
+                    <span class="pulse-dot" aria-hidden="true"></span>
+                    WhatsApp Cloud API · Canal oficial
+                </span>
+
+                <h1>Toda tu comunicación por WhatsApp, <span class="grad">en una sola plataforma</span>.</h1>
+
+                <p class="lead">
+                    Conversa en vivo, administra contactos, crea plantillas, lanza campañas
+                    y mide resultados. La operación de tu empresa conectada a la API oficial de Meta,
+                    desde cualquier navegador.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="btn-primary" href="frontend/dashboard.php">
+                        Iniciar sesión                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a class="btn-ghost" href="#modulos">
+                        <i class="fas fa-table-cells-large"></i>
+                        Ver módulos
+                    </a>
+                </div>
+
+                <div class="hero-trust">
+                    <span><i class="fas fa-circle-check"></i> Sin instalaciones</span>
+                    <span><i class="fas fa-shield-halved"></i> Acceso con roles</span>
+                    <span><i class="fas fa-bolt"></i> Tiempo real</span>
+                </div>
+            </div>
+
+            <div class="hero-visual reveal" style="transition-delay:.12s">
+                <div class="float-card approved">
+                    <span class="ic"><i class="fas fa-circle-check"></i></span>
+                    <span>
+                        <b>Plantilla aprobada</b>
+                        <small>Meta · hace un momento</small>
+                    </span>
+                </div>
+
+                <div class="app-frame" aria-hidden="true">
+                    <div class="app-topbar">
+                        <span class="dot r"></span>
+                        <span class="dot y"></span>
+                        <span class="dot g"></span>
+                        <div class="app-url"><i class="fas fa-lock"></i> yaguaricajasan.com/whatsapp</div>
+                    </div>
+
+                    <div class="app-body">
+                        <aside class="app-side">
+                            <div class="brand-mini">
+                                <span class="mark"><i class="fab fa-whatsapp"></i></span>
+                                <span>
+                                    <b>WhatsApp</b>
+                                    <small>Panel</small>
+                                </span>
+                            </div>
+
+                            <div class="app-nav">
+                                <div class="item"><i class="fas fa-house"></i> Inicio</div>
+                                <div class="item active" data-nav="chat"><i class="fas fa-comments"></i> Chat</div>
+                                <div class="item"><i class="fas fa-address-book"></i> Contactos</div>
+                                <div class="item"><i class="fas fa-layer-group"></i> Plantillas</div>
+                                <div class="item" data-nav="campaign"><i class="fas fa-paper-plane"></i> Masivos</div>
+                                <div class="item" data-nav="reports"><i class="fas fa-chart-pie"></i> Reportes</div>
+                                <div class="item"><i class="fas fa-robot"></i> Robots</div>
+                            </div>
+
+                            <div class="side-foot">
+                                <span class="avatar-s">DO</span>
+                                <span>David O.</span>
+                            </div>
+                        </aside>
+
+                        <div class="app-main demo-main">
+                            <!-- Escena 1: conversación -->
+                            <div class="demo-scene scene-chat is-active" data-scene="chat">
+                                <div class="chat-head">
+                                    <span class="avatar">WA</span>
+                                    <span class="who">
+                                        <b>Soporte WhatsApp</b>
+                                        <span>en línea</span>
+                                    </span>
+                                    <span class="tools">
+                                        <i class="fas fa-magnifying-glass"></i>
+                                        <i class="fas fa-ellipsis-vertical"></i>
+                                    </span>
+                                </div>
+
+                                <div class="chat-stream">
+                                    <div class="bubble in" id="chatIn1">
+                                        Hola, quiero conocer los beneficios de mi afiliación.
+                                        <div class="meta"><span>09:41</span></div>
+                                    </div>
+
+                                    <div class="bubble in typing-bubble" id="chatTyping">
+                                        <span class="typing"><i></i><i></i><i></i></span>
+                                    </div>
+
+                                    <div class="bubble out" id="chatOut1">
+                                        ¡Claro que sí! Te comparto la información completa de nuestros planes.
+                                        <div class="meta"><span>09:41</span><span class="ticks"><i class="fas fa-check"></i><i class="fas fa-check"></i></span></div>
+                                    </div>
+
+                                    <div class="bubble template" id="chatTpl">
+                                        <div class="tpl-head">Beneficios exclusivos</div>
+                                        <div class="tpl-body">
+                                            <b>Conoce tu plan</b>
+                                            Descubre los servicios y descuentos disponibles para ti y tu familia.
+                                        </div>
+                                        <div class="tpl-btn">Ver beneficios</div>
+                                    </div>
+
+                                    <div class="bubble in" id="chatIn2">
+                                        ¡Perfecto, muchas gracias! 🙌
+                                        <div class="meta"><span>09:42</span></div>
+                                    </div>
+                                </div>
+
+                                <div class="chat-input-bar">
+                                    <div class="field">
+                                        <span>Escribe un mensaje</span>
+                                        <i class="fas fa-paperclip"></i>
+                                    </div>
+                                    <span class="send"><i class="fas fa-paper-plane"></i></span>
+                                </div>
+                            </div>
+
+                            <!-- Escena 2: envío de campaña -->
+                            <div class="demo-scene scene-campaign" data-scene="campaign">
+                                <div class="demo-topbar">
+                                    <span class="demo-back"><i class="fas fa-arrow-left"></i></span>
+                                    <span class="demo-title">
+                                        <b>Envío masivo</b>
+                                        <small>beneficios_afiliados · es_MX</small>
+                                    </span>
+                                    <span class="demo-tag tag-green">Aprobada</span>
+                                </div>
+
+                                <div class="campaign-content">
+                                    <div class="camp-tpl">
+                                        <span class="ic"><i class="fas fa-image"></i></span>
+                                        <span class="txt">
+                                            <b>Beneficios exclusivos</b>
+                                            <small>Plantilla de marketing</small>
+                                        </span>
+                                        <i class="fas fa-circle-check check"></i>
+                                    </div>
+
+                                    <div class="camp-meta-row">
+                                        <span>Destinatarios</span>
+                                        <b>1.248 contactos</b>
+                                    </div>
+                                    <div class="camp-meta-row">
+                                        <span>Etiqueta</span>
+                                        <span class="camp-chip">Afiliados</span>
+                                    </div>
+
+                                    <div class="camp-progress-head">
+                                        <span id="campStatusText">Enviando campaña...</span>
+                                        <b id="campPct">0%</b>
+                                    </div>
+                                    <div class="camp-progress">
+                                        <span class="camp-bar" id="campBar"></span>
+                                    </div>
+
+                                    <div class="camp-stats">
+                                        <div><b id="campSent">0</b><span>Enviados</span></div>
+                                        <div><b id="campDelivered">0</b><span>Entregados</span></div>
+                                        <div><b id="campRead">0</b><span>Leídos</span></div>
+                                    </div>
+
+                                    <div class="camp-done" id="campDone">
+                                        <i class="fas fa-circle-check"></i> Campaña completada · 98% de entrega
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Escena 3: reportes -->
+                            <div class="demo-scene scene-reports" data-scene="reports">
+                                <div class="demo-topbar">
+                                    <span class="demo-back"><i class="fas fa-arrow-left"></i></span>
+                                    <span class="demo-title">
+                                        <b>Reportes</b>
+                                        <small>Campañas · últimos 7 días</small>
+                                    </span>
+                                    <span class="demo-tag tag-green">En vivo</span>
+                                </div>
+
+                                <div class="reports-content">
+                                    <div class="rep-kpis">
+                                        <div><b>1.248</b><span>Enviados</span></div>
+                                        <div><b>1.231</b><span>Entregados</span></div>
+                                        <div><b>1.082</b><span>Leídos</span></div>
+                                    </div>
+
+                                    <div class="rep-chart">
+                                        <div class="rep-chart-title">
+                                            Mensajes por día
+                                            <span>Tasa de entrega 98,7%</span>
+                                        </div>
+                                        <div class="rep-bars" id="repBars">
+                                            <span class="bar-wrap"><span class="bar" style="--h:.42"></span></span>
+                                            <span class="bar-wrap"><span class="bar" style="--h:.58"></span></span>
+                                            <span class="bar-wrap"><span class="bar" style="--h:.5"></span></span>
+                                            <span class="bar-wrap"><span class="bar" style="--h:.72"></span></span>
+                                            <span class="bar-wrap"><span class="bar" style="--h:.64"></span></span>
+                                            <span class="bar-wrap"><span class="bar" style="--h:.86"></span></span>
+                                            <span class="bar-wrap"><span class="bar" style="--h:.96"></span></span>
+                                        </div>
+                                        <div class="rep-days">
+                                            <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="rep-foot">
+                                        <i class="fas fa-cloud-arrow-up"></i> Sincronizado con Meta · hace un momento
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="float-card campaign">
+                    <span class="ic"><i class="fas fa-paper-plane"></i></span>
+                    <span>
+                        <b>Campaña enviada</b>
+                        <small>1.248 mensajes · 98% entrega</small>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================= STRIP ============================= -->
+<div class="strip" aria-hidden="true">
+    <div class="strip-track" id="stripTrack">
+        <span class="strip-item"><i class="fas fa-comments"></i> Chat en vivo</span>
+        <span class="strip-item"><i class="fas fa-address-book"></i> Contactos</span>
+        <span class="strip-item"><i class="fas fa-layer-group"></i> Plantillas</span>
+        <span class="strip-item"><i class="fas fa-paper-plane"></i> Envíos masivos</span>
+        <span class="strip-item"><i class="fas fa-chart-pie"></i> Reportes</span>
+        <span class="strip-item"><i class="fas fa-robot"></i> Robots</span>
+        <span class="strip-item"><i class="fas fa-users-gear"></i> Equipo</span>
+        <span class="strip-item"><i class="fas fa-shield-halved"></i> API oficial de Meta</span>
+    </div>
+</div>
+
+<!-- ============================= MÓDULOS ============================= -->
+<section class="section" id="modulos">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <span class="eyebrow">Módulos integrados</span>
+            <h2>Todo lo que necesitas, conectado</h2>
+            <p>Ocho módulos que comparten la misma base de contactos, plantillas y conversaciones. Sin saltar entre herramientas.</p>
+        </div>
+
+        <div class="modules-grid">
+                            <a class="module-card reveal"
+                   href="frontend/chat/"
+                   style="transition-delay:0s">
+                    <div class="module-top">
+                        <span class="module-ic tone-green">
+                            <i class="fas fa-comments"></i>
+                        </span>
+                        <span class="module-tag">Mensajería</span>
+                    </div>
+                    <h3>Chat en vivo</h3>
+                    <p>Conversaciones en tiempo real con texto, audio, imágenes, video, documentos y stickers. Recibos de entrega y lectura incluidos.</p>
+                    <span class="module-link">Abrir módulo <i class="fas fa-arrow-right"></i></span>
+                </a>
+                            <a class="module-card reveal"
+                   href="frontend/contacts/"
+                   style="transition-delay:0.05s">
+                    <div class="module-top">
+                        <span class="module-ic tone-blue">
+                            <i class="fas fa-address-book"></i>
+                        </span>
+                        <span class="module-tag">CRM</span>
+                    </div>
+                    <h3>Contactos</h3>
+                    <p>Directorio centralizado con etiquetas, búsqueda instantánea e historial de conversación por cada cliente.</p>
+                    <span class="module-link">Abrir módulo <i class="fas fa-arrow-right"></i></span>
+                </a>
+                            <a class="module-card reveal"
+                   href="frontend/templates/"
+                   style="transition-delay:0.1s">
+                    <div class="module-top">
+                        <span class="module-ic tone-violet">
+                            <i class="fas fa-layer-group"></i>
+                        </span>
+                        <span class="module-tag">Contenido</span>
+                    </div>
+                    <h3>Plantillas</h3>
+                    <p>Crea, edita, duplica y envía plantillas a revisión de Meta. Tabla de gestión con estado, categoría y acciones.</p>
+                    <span class="module-link">Abrir módulo <i class="fas fa-arrow-right"></i></span>
+                </a>
+                            <a class="module-card reveal"
+                   href="frontend/templates/masivo.php"
+                   style="transition-delay:0.15s">
+                    <div class="module-top">
+                        <span class="module-ic tone-amber">
+                            <i class="fas fa-paper-plane"></i>
+                        </span>
+                        <span class="module-tag">Campañas</span>
+                    </div>
+                    <h3>Envíos masivos</h3>
+                    <p>Selecciona una plantilla, elige contactos por etiqueta y lanza campañas con vista previa antes de enviar.</p>
+                    <span class="module-link">Abrir módulo <i class="fas fa-arrow-right"></i></span>
+                </a>
+                            <a class="module-card reveal"
+                   href="frontend/templates/reportes.php"
+                   style="transition-delay:0.2s">
+                    <div class="module-top">
+                        <span class="module-ic tone-cyan">
+                            <i class="fas fa-chart-pie"></i>
+                        </span>
+                        <span class="module-tag">Analítica</span>
+                    </div>
+                    <h3>Reportes</h3>
+                    <p>Seguimiento de campañas con enviados, entregados, leídos y fallidos. Historial visual por plantilla.</p>
+                    <span class="module-link">Abrir módulo <i class="fas fa-arrow-right"></i></span>
+                </a>
+                            <a class="module-card reveal"
+                   href="frontend/robots/"
+                   style="transition-delay:0.25s">
+                    <div class="module-top">
+                        <span class="module-ic tone-rose">
+                            <i class="fas fa-robot"></i>
+                        </span>
+                        <span class="module-tag">Automatización</span>
+                    </div>
+                    <h3>Robots</h3>
+                    <p>Respuestas automáticas por palabras clave y flujos conversacionales que atienden a tus clientes 24/7.</p>
+                    <span class="module-link">Abrir módulo <i class="fas fa-arrow-right"></i></span>
+                </a>
+                            <a class="module-card reveal"
+                   href="frontend/equipo/"
+                   style="transition-delay:0.3s">
+                    <div class="module-top">
+                        <span class="module-ic tone-indigo">
+                            <i class="fas fa-users-gear"></i>
+                        </span>
+                        <span class="module-tag">Administración</span>
+                    </div>
+                    <h3>Equipo</h3>
+                    <p>Usuarios, roles y permisos por módulo. Cada integrante accede solo a lo que necesita.</p>
+                    <span class="module-link">Abrir módulo <i class="fas fa-arrow-right"></i></span>
+                </a>
+                            <a class="module-card reveal"
+                   href="frontend/reposts/"
+                   style="transition-delay:0.35s">
+                    <div class="module-top">
+                        <span class="module-ic tone-slate">
+                            <i class="fas fa-gauge-high"></i>
+                        </span>
+                        <span class="module-tag">Resumen</span>
+                    </div>
+                    <h3>Inicio rápido</h3>
+                    <p>Panel ejecutivo con volumen de mensajes, tasa de entrega, actividad reciente y accesos directos.</p>
+                    <span class="module-link">Abrir módulo <i class="fas fa-arrow-right"></i></span>
+                </a>
+                    </div>
+    </div>
+</section>
+
+<!-- ============================= CÓMO FUNCIONA ============================= -->
+<section class="section alt" id="como-funciona">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <span class="eyebrow">Cómo funciona</span>
+            <h2>De la cuenta al primer envío en tres pasos</h2>
+            <p>Sin infraestructura que administrar. Todo corre sobre la API oficial de WhatsApp.</p>
+        </div>
+
+        <div class="steps-grid">
+                            <div class="step-card reveal" style="transition-delay:0s">
+                    <div class="step-ic" data-n="01">
+                        <i class="fas fa-right-to-bracket"></i>
+                    </div>
+                    <h3>Ingresa a la plataforma</h3>
+                    <p>Accede con tu usuario corporativo. El panel se adapta a los permisos de tu rol.</p>
+                </div>
+                            <div class="step-card reveal" style="transition-delay:0.09s">
+                    <div class="step-ic" data-n="02">
+                        <i class="fas fa-sliders"></i>
+                    </div>
+                    <h3>Organiza y prepara</h3>
+                    <p>Importa contactos, etiquétalos y deja tus plantillas listas para revisión de Meta.</p>
+                </div>
+                            <div class="step-card reveal" style="transition-delay:0.18s">
+                    <div class="step-ic" data-n="03">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Envía y mide</h3>
+                    <p>Lanza campañas, conversa desde el chat y revisa resultados en reportes en tiempo real.</p>
+                </div>
+                    </div>
+    </div>
+</section>
+
+<!-- ============================= PLANTILLAS ============================= -->
+<section class="section" id="plantillas">
+    <div class="wrap">
+        <div class="showcase">
+            <div class="reveal">
+                <span class="eyebrow">Gestión de contenido</span>
+                <h2 style="font-size:clamp(1.6rem,2.9vw,2.25rem);line-height:1.18;font-weight:800;letter-spacing:-.025em;color:var(--navy);">
+                    Tus plantillas, con la claridad de Meta
+                </h2>
+                <p style="margin-top:12px;color:var(--muted);font-size:.95rem;">
+                    Una tabla de trabajo con toda la información a la vista y las acciones
+                    de gestión al final de cada fila, igual que en WhatsApp Manager.
+                </p>
+
+                <ul class="checklist">
+                    <li><i class="fas fa-check"></i><span><b>Estado y categoría</b> de cada plantilla, con idioma y última modificación.</span></li>
+                    <li><i class="fas fa-check"></i><span><b>Vista previa y edición</b> sin salir del listado, con validación de variables y botones.</span></li>
+                    <li><i class="fas fa-check"></i><span><b>Duplicar, enviar a revisión y eliminar</b> desde el menú de acciones de la fila.</span></li>
+                    <li><i class="fas fa-check"></i><span><b>Envío masivo directo</b> a contactos filtrados por etiqueta, con seguimiento de campaña.</span></li>
+                </ul>
+            </div>
+
+            <div class="mini-panel reveal" style="transition-delay:.12s" aria-hidden="true">
+                <div class="mini-toolbar">
+                    <div class="mini-search"><i class="fas fa-magnifying-glass"></i> Buscar plantilla...</div>
+                    <span class="mini-chip">Categoría</span>
+                    <span class="mini-chip">Estado</span>
+                </div>
+
+                <table class="mini-table">
+                    <thead>
+                        <tr>
+                            <th>Plantilla</th>
+                            <th>Estado</th>
+                            <th style="text-align:right;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="mini-name">
+                                    <span class="mini-thumb tone-green"><i class="fas fa-image"></i></span>
+                                    <span><b>beneficios_afiliados</b><small>es_MX · Marketing</small></span>
+                                </div>
+                            </td>
+                            <td><span class="pill ok">Aprobada</span></td>
+                            <td>
+                                <div class="mini-actions" style="justify-content:flex-end;">
+                                    <i class="fas fa-paper-plane"></i>
+                                    <i class="fas fa-pen"></i>
+                                    <i class="fas fa-eye"></i>
+                                    <i class="fas fa-ellipsis-vertical"></i>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="mini-name">
+                                    <span class="mini-thumb tone-violet"><i class="fas fa-video"></i></span>
+                                    <span><b>recordatorio_pago</b><small>es_MX · Utility</small></span>
+                                </div>
+                            </td>
+                            <td><span class="pill wait">En revisión</span></td>
+                            <td>
+                                <div class="mini-actions" style="justify-content:flex-end;">
+                                    <i class="fas fa-paper-plane"></i>
+                                    <i class="fas fa-pen"></i>
+                                    <i class="fas fa-eye"></i>
+                                    <i class="fas fa-ellipsis-vertical"></i>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="mini-name">
+                                    <span class="mini-thumb tone-blue"><i class="fas fa-file-lines"></i></span>
+                                    <span><b>campaña_afiliados</b><small>es_MX · Marketing</small></span>
+                                </div>
+                            </td>
+                            <td><span class="pill draft">Borrador</span></td>
+                            <td>
+                                <div class="mini-actions" style="justify-content:flex-end;">
+                                    <i class="fas fa-paper-plane"></i>
+                                    <i class="fas fa-pen"></i>
+                                    <i class="fas fa-eye"></i>
+                                    <i class="fas fa-ellipsis-vertical"></i>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="mini-foot">Mostrando 3 de 3 plantillas · Sincronizado con Meta</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================= ESTADÍSTICAS ============================= -->
+<section class="stats-band" id="stats">
+    <div class="wrap">
+        <div class="stats-grid">
+            <div class="stat reveal">
+                <b><span class="counter" data-count="8">0</span></b>
+                <span>Módulos integrados</span>
+            </div>
+            <div class="stat reveal" style="transition-delay:.08s">
+                <b><span class="counter" data-count="6">0</span></b>
+                <span>Tipos de mensaje</span>
+            </div>
+            <div class="stat reveal" style="transition-delay:.16s">
+                <b><span class="counter" data-count="100">0</span><span class="suffix">%</span></b>
+                <span>API oficial de Meta</span>
+            </div>
+            <div class="stat reveal" style="transition-delay:.24s">
+                <b>24<span class="suffix">/7</span></b>
+                <span>Operación continua</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================= SEGURIDAD ============================= -->
+<section class="section alt" id="seguridad">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <span class="eyebrow">Control y confianza</span>
+            <h2>Una plataforma pensada para operar</h2>
+            <p>Accesos definidos, trazabilidad de cada envío y la seguridad de la API oficial.</p>
+        </div>
+
+        <div class="security-grid">
+            <div class="security-card reveal">
+                <span class="ic"><i class="fas fa-user-shield"></i></span>
+                <h3>Acceso seguro</h3>
+                <p>Inicio de sesión con usuario y contraseña, sesiones controladas y cierre seguro desde cualquier módulo.</p>
+            </div>
+            <div class="security-card reveal" style="transition-delay:.08s">
+                <span class="ic"><i class="fas fa-users-gear"></i></span>
+                <h3>Permisos por rol</h3>
+                <p>Cada integrante ve solo los módulos asignados: chat, contactos, plantillas o robots. El equipo administra los accesos.</p>
+            </div>
+            <div class="security-card reveal" style="transition-delay:.16s">
+                <span class="ic"><i class="fas fa-chart-simple"></i></span>
+                <h3>Trazabilidad completa</h3>
+                <p>Estados de envío, entrega y lectura por mensaje, más reportes históricos por campaña y plantilla.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================= PREGUNTAS ============================= -->
+<section class="section" id="preguntas">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <span class="eyebrow">Preguntas frecuentes</span>
+            <h2>Todo lo que necesitas saber</h2>
+            <p>Respuestas concretas sobre la operación, los envíos y los reportes de la plataforma.</p>
+        </div>
+
+        <div class="faq-list">
+            <details class="faq-item reveal">
+                <summary>
+                    <span>¿Qué es esta plataforma?</span>
+                    <span class="faq-ic" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-body">
+                    Es un panel que reúne toda la operación de WhatsApp de tu empresa: chat en vivo,
+                    contactos, plantillas, envíos masivos, robots de respuesta y reportes. Todo funciona
+                    sobre la <strong>API oficial de Meta</strong>, sin depender de la app móvil.
+                </div>
+            </details>
+
+            <details class="faq-item reveal">
+                <summary>
+                    <span>¿Necesito instalar algo en mi computador?</span>
+                    <span class="faq-ic" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-body">
+                    No. La plataforma funciona desde el navegador con tu usuario y contraseña.
+                    Solo necesitas conexión a internet para atender conversaciones, lanzar campañas
+                    y consultar reportes desde cualquier equipo.
+                </div>
+            </details>
+
+            <details class="faq-item reveal">
+                <summary>
+                    <span>¿Cómo se conecta el número de WhatsApp?</span>
+                    <span class="faq-ic" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-body">
+                    El número se registra en la plataforma de WhatsApp Business de Meta y la aplicación
+                    opera con las credenciales de esa cuenta. Así cada mensaje viaja por el
+                    <strong>canal oficial</strong>, con las mismas reglas y la misma confiabilidad de Meta.
+                </div>
+            </details>
+
+            <details class="faq-item reveal">
+                <summary>
+                    <span>¿Qué tipos de mensaje puedo enviar?</span>
+                    <span class="faq-ic" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-body">
+                    Texto, imagen, video, documento, audio y plantillas con botones o enlaces.
+                    Los robots también pueden combinar <strong>texto + imagen</strong>,
+                    <strong> texto + video</strong> o <strong>texto + documento</strong> y ofrecer menús de opciones.
+                </div>
+            </details>
+
+            <details class="faq-item reveal">
+                <summary>
+                    <span>¿Puedo enviar campañas masivas sin riesgo?</span>
+                    <span class="faq-ic" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-body">
+                    Sí, siempre que envíes <strong>plantillas aprobadas por Meta</strong> a contactos que
+                    hayan dado su consentimiento. La plataforma segmenta por etiquetas, controla el envío
+                    y registra entregas, lecturas y fallos de cada campaña.
+                </div>
+            </details>
+
+            <details class="faq-item reveal">
+                <summary>
+                    <span>¿Qué reportes puedo consultar?</span>
+                    <span class="faq-ic" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-body">
+                    Por campaña: destinatarios, enviados, entregados, leídos, clics y fallidos, con gráficas
+                    por estado y por día. Los datos se sincronizan con Meta y quedan guardados para
+                    consultarlos incluso sin conexión, y se exportan a <strong>Excel o PDF</strong>.
+                </div>
+            </details>
+
+            <details class="faq-item reveal">
+                <summary>
+                    <span>¿Cómo se controlan los accesos del equipo?</span>
+                    <span class="faq-ic" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-body">
+                    Cada integrante tiene su propio usuario y permisos por rol. El administrador decide
+                    qué módulos ve cada persona —chat, contactos, plantillas, robots o reportes— y puede
+                    retirar el acceso en cualquier momento.
+                </div>
+            </details>
+
+            <details class="faq-item reveal">
+                <summary>
+                    <span>¿El robot puede atender solo?</span>
+                    <span class="faq-ic" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-body">
+                    Sí. Los robots responden por palabras clave o flujos con opciones de menú, guardan el
+                    historial de cada conversación y cuentan con un módulo de entrenamiento para ajustar
+                    las respuestas sin tocar código.
+                </div>
+            </details>
+        </div>
+
+        <p class="faq-note reveal">
+            ¿Tienes otra duda? <a href="frontend/dashboard.php">Ingresa al panel</a> y conversa con el equipo.
+        </p>
+    </div>
+</section>
+
+<!-- ============================= CTA ============================= -->
+<div class="cta-wrap">
+    <div class="wrap">
+        <div class="cta-panel reveal">
+            <div class="cta-copy">
+                <span class="eyebrow">Empieza hoy</span>
+                <h2>Tu equipo y tus clientes, en la misma conversación</h2>
+                <p>Ingresa al panel y retoma la operación de WhatsApp donde la dejaste.</p>
+            </div>
+            <a class="btn-primary" href="frontend/dashboard.php">
+                Iniciar sesión                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- ============================= FOOTER ============================= -->
+<footer>
+    <div class="wrap">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo-plate">
+                    <img src="assets/img/logo_horizontal.png" alt="David Ortiz Agencia">
+                </div>
+                <p>Plataforma de WhatsApp diseñada por David Ortiz Agencia: conversaciones, plantillas y campañas sobre la API oficial de Meta.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Plataforma</h4>
+                <a href="frontend/chat/">Chat</a>
+                <a href="frontend/contacts/">Contactos</a>
+                <a href="frontend/templates/">Plantillas</a>
+                <a href="frontend/reposts/">Inicio rápido</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Operación</h4>
+                <a href="frontend/templates/masivo.php">Envíos masivos</a>
+                <a href="frontend/templates/reportes.php">Reportes</a>
+                <a href="frontend/robots/">Robots</a>
+                <a href="frontend/equipo/">Equipo</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Acceso</h4>
+                <a href="frontend/dashboard.php">Iniciar sesión</a>
+                <a href="frontend/dashboard.php">Panel administrativo</a>
+                <a href="#modulos">Módulos</a>
+                <a href="#seguridad">Seguridad</a>
+                <a href="frontend/terminos.php">Términos y condiciones</a>
+                <a href="frontend/privacidad.php">Privacidad</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 Plataforma WhatsApp · Diseñada por David Ortiz Agencia.</span>
+            <span class="credits">Desarrollo por <i class="fas fa-code"></i> David Ortiz Agencia</span>
+        </div>
+    </div>
+</footer>
+
+<button id="backTop" aria-label="Volver arriba"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="assets/js/landing.js"></script>
+
+</body>
+</html>

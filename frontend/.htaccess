@@ -1,0 +1,10 @@
+# Seguridad y acceso al frontend
+DirectoryIndex index.php index.html
+
+# Evitar listado de directorios (causa 403 en algunos hostings)
+Options -Indexes
+
+# Permitir acceso normal a los archivos
+<IfModule mod_authz_core.c>
+    Require all granted
+</IfModule>

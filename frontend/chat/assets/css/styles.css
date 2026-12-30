@@ -1,0 +1,654 @@
+/* ========================================
+ 1. ESTILOS BASE
+======================================== */
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Utilidades suaves para el chat */
+.chat-layout-stable {
+  min-width: 0;
+}
+
+.chat-panel,
+.chat-sidebar,
+.chat-content,
+.chat-main {
+  min-width: 0;
+}
+
+.chat-messages,
+.messages-container,
+.chat-body,
+.conversation-body {
+  position: relative;
+  min-width: 0;
+}
+
+/* Paneles del chat: sin min-width automático para que puedan encoger en móvil */
+#chat-list-panel,
+#chat-conversation-panel,
+#chat-header,
+#chat-messages {
+  min-width: 0;
+}
+
+#chat-messages {
+  overflow-x: hidden;
+}
+
+/* El nombre/estado del contacto nunca debe empujar el ancho del panel */
+#chat-header-name,
+#chat-header-status {
+  max-width: 100%;
+}
+
+@media (max-width: 767.98px) {
+  #chat-conversation-panel {
+    width: 100%;
+  }
+}
+
+/* ========================================
+ 2. ESTILOS DE MENSAJES
+======================================== */
+.message {
+  max-width: 70%;
+  margin: 8px 16px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  clear: both;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.message-in {
+  align-self: flex-start;
+  background-color: white;
+}
+
+.message-out {
+  align-self: flex-end;
+  background-color: #dcf8c6;
+}
+
+.sent {
+  float: right;
+  background-color: #d9fdd3;
+}
+
+.received {
+  float: left;
+  background-color: white;
+}
+
+.message-time {
+  font-size: 0.8em;
+  color: #999;
+}
+
+.audio-message {
+  min-width: 250px;
+}
+
+/* Clases de fondo para WhatsApp */
+.bg-whatsapp-sent {
+  background-color: #dcf8c6 !important;
+}
+
+.bg-whatsapp-received {
+  background-color: #ffffff !important;
+}
+
+/* Mejora visual suave para contenido interno */
+.message-text,
+.chat-message-text {
+  line-height: 1.45;
+  color: #1f2937;
+}
+
+.message-meta,
+.message-status-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #667781;
+}
+
+/* ========================================
+ 3. ESTILOS DE CONTACTOS
+======================================== */
+.contact-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  border-bottom: 1px solid #e0e0e0;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.contact-item:hover {
+  background-color: #f5f5f5;
+}
+
+.contact-item.active {
+  background-color: #e3f2fd;
+}
+
+.contact-name {
+  font-weight: bold;
+  color: #333;
+}
+
+.contact-phone {
+  font-size: 0.9em;
+  color: #666;
+}
+
+.last-message {
+  font-size: 0.8em;
+  color: #999;
+  margin-top: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+.unread-badge {
+  background-color: #25d366;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 0.8em;
+  min-width: 18px;
+  text-align: center;
+}
+
+/* Mejoras suaves para items tipo chat list */
+.contact-item,
+.chat-list-item,
+.conversation-item {
+  position: relative;
+}
+
+.contact-item::after,
+.chat-list-item::after,
+.conversation-item::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 1px;
+  background: rgba(15, 23, 42, 0.05);
+}
+
+.contact-item:last-child::after,
+.chat-list-item:last-child::after,
+.conversation-item:last-child::after {
+  display: none;
+}
+
+/* ========================================
+ 4. MODAL Y FORMULARIOS
+======================================== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.15);
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: #25d366;
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.12);
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* ========================================
+ 5. BÚSQUEDA
+======================================== */
+#search-input:focus + #clear-search-btn,
+#search-input:not(:placeholder-shown) + #clear-search-btn {
+  display: flex !important;
+  opacity: 0.7;
+}
+
+#search-counter {
+  animation: slideDown 0.3s ease-out;
+}
+
+.search-highlight {
+  background-color: #fef3c7;
+  font-weight: bold;
+  padding: 1px 2px;
+  border-radius: 2px;
+}
+
+/* Preparado para búsqueda dentro del chat */
+.message-search-hit {
+  outline: 2px solid rgba(16, 185, 129, 0.28);
+  background-color: rgba(16, 185, 129, 0.08);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.message-search-hit-active {
+  outline: 2px solid rgba(16, 185, 129, 0.7);
+  background-color: rgba(16, 185, 129, 0.16);
+  border-radius: 12px;
+}
+
+.chat-search-panel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat-search-input {
+  min-width: 220px;
+  padding: 8px 10px;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  background: #fff;
+}
+
+.chat-search-input:focus {
+  border-color: #25d366;
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.12);
+}
+
+.chat-search-counter {
+  font-size: 12px;
+  color: #667781;
+  white-space: nowrap;
+}
+
+/* ========================================
+ 6. PESTAÑAS Y NAVEGACIÓN
+======================================== */
+.tab-button {
+  transition: all 0.3s ease;
+}
+
+/* Estado activo opcional para pestañas */
+.tab-button.active,
+.tab-button[aria-selected="true"] {
+  color: #10b981;
+}
+
+/* ========================================
+ 7. SCROLLBAR PERSONALIZADO
+======================================== */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Scrollbars para paneles de chat */
+.chat-messages::-webkit-scrollbar,
+.messages-container::-webkit-scrollbar,
+.chat-body::-webkit-scrollbar,
+.conversation-body::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.chat-messages::-webkit-scrollbar-track,
+.messages-container::-webkit-scrollbar-track,
+.chat-body::-webkit-scrollbar-track,
+.conversation-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-messages::-webkit-scrollbar-thumb,
+.messages-container::-webkit-scrollbar-thumb,
+.chat-body::-webkit-scrollbar-thumb,
+.conversation-body::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 999px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover,
+.messages-container::-webkit-scrollbar-thumb:hover,
+.chat-body::-webkit-scrollbar-thumb:hover,
+.conversation-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* ========================================
+ 8. FONDO Y TEMAS
+======================================== */
+.chat-background {
+  background-color: #0b141a;
+/*  background-image: url('../img/2224374.jpg'); */
+background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 412px auto;
+  background-position: center;
+}
+
+/*
+.chat-background {
+  background-color: #efeae2;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+*/
+
+/* Encabezados y pie del chat, más limpios */
+.chat-header,
+.conversation-header {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  background: #f8fafc;
+}
+
+.chat-input-area,
+.message-input-area,
+.chat-footer {
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  background: #f8fafc;
+}
+
+/* ========================================
+ 9. INDICADORES Y NOTIFICACIONES
+======================================== */
+.unread-indicator {
+  animation: pulse 2s infinite;
+}
+
+/* Preparado para grupos */
+.group-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.group-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: #d1fae5;
+  color: #047857;
+  font-weight: 700;
+}
+
+/* ========================================
+ 10. ANIMACIONES
+======================================== */
+
+/* Fade In/Out */
+.fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.95); }
+}
+
+/* Scale */
+@keyframes scale-in {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1}
+}
+
+/* Slide */
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-out {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pulse */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Ping */
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* Bounce */
+@keyframes bounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0,0,0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -5px, 0);
+  }
+  70% {
+    transform: translate3d(0, -3px, 0);
+  }
+  90% {
+    transform: translate3d(0, -1px, 0);
+  }
+}
+
+/* Clases de animación */
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out;
+}
+
+.animate-slide-out {
+  animation: slide-out 0.3s ease-in;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s infinite;
+}
+
+.animate-ping {
+  animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.animate-bounce {
+  animation: bounce 1s infinite;
+}
+
+/* ========================================
+ 11. DUPLICACIONES ENCONTRADAS
+======================================== */
+
+/* Se conservan por compatibilidad y referencia */
+
+/* Versión 2 (línea original ~108): */
+.message-time {
+  font-size: 11px;
+  color: #667781;
+  margin-top: 4px;
+  text-align: right;
+}
+
+/* Versión 1 (línea original ~120): */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* DUPLICACIÓN 3: fade-in animation */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* DUPLICACIÓN 4: custom-scrollbar */
+/* Versión 2 (líneas originales ~190-205): */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* ========================================
+ 12. RESPONSIVE SUAVE
+======================================== */
+@media (max-width: 1024px) {
+  .message {
+    max-width: 78%;
+  }
+
+  .chat-search-input {
+    min-width: 180px;
+  }
+}
+
+@media (max-width: 768px) {
+  .message {
+    max-width: 85%;
+    margin: 8px 10px;
+  }
+
+  .audio-message {
+    min-width: 210px;
+  }
+
+  .modal-content {
+    width: calc(100% - 24px);
+  }
+
+  .chat-search-input {
+    min-width: 140px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .message {
+    max-width: 90%;
+    padding: 8px 10px;
+  }
+
+  .last-message {
+    max-width: 140px;
+  }
+}

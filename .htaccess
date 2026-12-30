@@ -1,0 +1,15 @@
+# Índice del sitio: la landing estática tiene prioridad.
+# Sin esto, /whatsapp/ devuelve 403 en LiteSpeed.
+DirectoryIndex index.html index.php
+
+# Evitar listado de directorios
+Options -Indexes
+
+# Permitir acceso normal al sitio
+<IfModule mod_authz_core.c>
+    Require all granted
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Allow from all
+</IfModule>
